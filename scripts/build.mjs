@@ -22,6 +22,7 @@ const paths = [
   'images/research-health.png',
   'images/favicon.ico',
   'images/og.png',
+  'assets/生成式人工智能与社会科学研究范式拓展_华杰.pdf',
   'assets/中国互联网生育议题何以构建_李婷.pdf',
   'assets/中国单人户分布格局时空演变的三大特征及其影响因素_李婷.pdf',
   'assets/健康行为代际传递模式的社会...CHNS2015的实证研究_洪岩璧.pdf'
