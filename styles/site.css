@@ -456,6 +456,10 @@ details.abstract p { margin: 1rem 0 0; color: var(--ink-soft); font: 400 .9rem/1
 .event-date { color: var(--rust); font: 600 .8rem/1.6 var(--sans); letter-spacing: .04em; }
 .event-title { margin: 0; font: 500 clamp(1.15rem, 2.2vw, 1.55rem)/1.45 var(--serif); }
 .event-meta { margin: .35rem 0 0; color: var(--ink-soft); font-size: .8rem; }
+.event-title a { color: inherit; border-bottom: 1px solid rgba(40,89,74,.28); }
+.event-title a::after { content: " ↗"; color: var(--rust); font: 600 .64em/1 var(--sans); vertical-align: .22em; }
+.event-meta a, .event-venue a { color: var(--green); border-bottom: 1px solid rgba(40,89,74,.32); }
+.event-title a:hover, .event-meta a:hover, .event-venue a:hover { border-bottom-color: currentColor; }
 .event-item--lecture { grid-template-columns: 125px minmax(0, .9fr) minmax(230px, .55fr); }
 .event-venue { margin: .18rem 0 0; padding-left: 1.2rem; border-left: 1px solid var(--line); color: var(--ink-soft); font: 400 .9rem/1.7 var(--serif); }
 
