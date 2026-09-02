@@ -330,7 +330,7 @@ button { font: inherit; }
 
 .timeline { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(3rem, 8vw, 7rem); align-items: start; }
 .about-copy p { color: var(--ink-soft); font: 400 1.05rem/1.9 var(--serif); }
-.about-copy p:first-of-type::first-letter { float: left; margin: .08em .12em 0 0; color: var(--rust); font: 500 4rem/.75 var(--serif); }
+.about-copy .section-title + p::first-letter { float: left; margin: .08em .12em 0 0; color: var(--rust); font: 500 4rem/.75 var(--serif); }
 .timeline-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .timeline-item { display: grid; grid-template-columns: 96px 1fr; gap: 1.2rem; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
 .timeline-date { color: var(--rust); font-size: .76rem; font-weight: 700; letter-spacing: .06em; }
@@ -344,26 +344,49 @@ button { font: inherit; }
 .profile-link { display: inline-flex; align-items: center; gap: .55rem; min-height: 38px; padding: .45rem .78rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); font-size: .73rem; font-weight: 650; transition: color .2s ease, background .2s ease; }
 .profile-link:hover { color: var(--white); background: var(--green); }
 .profile-link img { width: 18px; height: 18px; object-fit: contain; border-radius: 3px; }
+.personality-note { display: grid; gap: .18rem; width: fit-content; margin-top: 1.5rem; padding: .82rem 1.2rem .9rem 1rem; border: 1px solid rgba(40,89,74,.2); border-left: 3px solid var(--rust); background: rgba(255,253,247,.46); }
+.personality-kicker { color: var(--rust); font-size: .58rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.personality-type { color: var(--green); font: 500 2.15rem/1 var(--serif); letter-spacing: -.035em; }
+.personality-note small { margin-top: .16rem; color: var(--ink-soft); font: 400 .72rem/1.5 var(--serif); }
 
 .culture-panel {
   position: relative;
   overflow: hidden;
-  padding: clamp(3rem, 7vw, 6rem);
+  padding: clamp(2.4rem, 6vw, 5rem);
   color: var(--white);
   background: var(--ink);
 }
-.culture-panel::after {
-  content: "人口 / people / stories / data";
+.culture-panel::before {
+  content: "";
   position: absolute;
-  right: -1.5rem;
-  bottom: -1.2rem;
-  color: rgba(255,255,255,.045);
-  font: 600 clamp(3rem, 9vw, 8rem)/1 var(--serif);
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rust), var(--rust) 28%, var(--green) 28%, var(--green) 62%, rgba(255,255,255,.22) 62%);
+}
+.culture-panel::after {
+  content: "REEL / STAGE / SONG / PAGE";
+  position: absolute;
+  right: -1rem;
+  top: 1rem;
+  color: rgba(255,255,255,.032);
+  font: 600 clamp(2.4rem, 7vw, 6rem)/1 var(--serif);
   white-space: nowrap;
 }
-.culture-panel p { position: relative; z-index: 1; max-width: 25ch; margin: 0; font: 400 clamp(1.8rem, 4vw, 3.6rem)/1.45 var(--serif); }
-.culture-panel span { color: #d99577; }
-.culture-caption { position: relative; z-index: 1; margin-top: 2rem !important; color: rgba(255,255,255,.55); font: 600 .7rem/1.6 var(--sans) !important; letter-spacing: .16em; text-transform: uppercase; }
+.culture-intro { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: start; }
+.culture-quote { max-width: 24ch; margin: 0; font: 400 clamp(1.8rem, 4vw, 3.45rem)/1.48 var(--serif); letter-spacing: -.025em; }
+.culture-quote em { color: #d99577; font-style: normal; }
+.culture-caption { margin: .5rem 0 0; color: rgba(255,255,255,.5); font: 650 .66rem/1.6 var(--sans); letter-spacing: .18em; text-transform: uppercase; writing-mode: vertical-rl; }
+.culture-collections { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: clamp(2.5rem, 5vw, 4rem); background: rgba(255,255,255,.16); border-block: 1px solid rgba(255,255,255,.16); }
+.culture-column { min-width: 0; padding: 1.45rem 1.2rem 1.3rem; background: var(--ink); }
+.culture-label { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin-bottom: 1.2rem; }
+.culture-label h3 { margin: 0; color: rgba(255,255,255,.9); font: 500 1rem/1.35 var(--serif); }
+.culture-label h3 small { display: block; margin-top: .18rem; color: rgba(255,255,255,.35); font: 650 .56rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.culture-number { color: #d99577; font: 600 .64rem/1 var(--sans); letter-spacing: .12em; }
+.culture-list { margin: 0; padding: 0; list-style: none; }
+.culture-list li { display: grid; gap: .12rem; padding: .72rem 0; border-top: 1px solid rgba(255,255,255,.09); }
+.culture-list li:last-child { padding-bottom: 0; }
+.culture-item-title { color: rgba(255,255,255,.88); font: 400 .92rem/1.5 var(--serif); }
+.culture-item-alt { color: rgba(255,255,255,.38); font-size: .64rem; letter-spacing: .04em; }
 
 .journal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
 .journal-card { min-height: 330px; padding: 2rem; border: 1px solid var(--line); background: rgba(255,253,247,.5); display: flex; flex-direction: column; transition: background .2s ease; }
@@ -472,6 +495,7 @@ details.abstract p { margin: 1rem 0 0; color: var(--ink-soft); font: 400 .9rem/1
   .research-grid { grid-template-columns: 1fr; }
   .research-card { min-height: 275px; }
   .research-illustration { height: 220px; }
+  .culture-collections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .working-grid { grid-template-columns: 1fr; }
   .event-item--lecture { grid-template-columns: 110px minmax(0,1fr); }
   .event-item--lecture .event-venue { grid-column: 2; padding-left: 0; border-left: 0; }
@@ -490,6 +514,9 @@ details.abstract p { margin: 1rem 0 0; color: var(--ink-soft); font: 400 .9rem/1
   .population-figure { right: -8%; }
   .manifesto-inner { grid-template-columns: 1fr; gap: 1rem; }
   .journal-grid { grid-template-columns: 1fr; }
+  .culture-intro { grid-template-columns: 1fr; }
+  .culture-caption { writing-mode: initial; margin-top: 0; }
+  .culture-collections { grid-template-columns: 1fr; }
   .feature-paper { grid-template-columns: 68px minmax(0,1fr); gap: 1rem; }
   .paper-action { grid-column: 2; }
   .footer-grid { grid-template-columns: 1fr; }
