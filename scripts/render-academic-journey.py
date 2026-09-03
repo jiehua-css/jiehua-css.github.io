@@ -240,7 +240,7 @@ def main() -> None:
         marker(draw, location, color)
 
     label(canvas, number="01", city_cn="南京", city_en="Nanjing", detail="本科 · 2016—2020", emblem=load_emblem("seu"), origin=(495, 630), emblem_size=50)
-    label(canvas, number="02", city_cn="牛津", city_en="Oxford", detail="硕士 · 2020—2021", emblem=load_emblem("oxford"), origin=(65, 470), emblem_size=54)
+    label(canvas, number="02", city_cn="牛津", city_en="Oxford", detail="硕士 · 2020—2021", emblem=load_emblem("oxford"), origin=(65, 470), emblem_size=42)
     label(canvas, number="03", city_cn="北京", city_en="Beijing", detail="博士 · 2022—2026", emblem=load_emblem("ruc"), origin=(744, 280), emblem_size=48)
     label(canvas, number="03", city_cn="芝加哥", city_en="Chicago", detail="访问 · 2024—2025", emblem=load_emblem("uchicago"), origin=(1260, 555), emblem_size=48)
     label(canvas, number="04", city_cn="上海", city_en="Shanghai", detail="助理研究员", emblem=load_emblem("sass"), origin=(735, 635), accent=SEA, emblem_size=49)
