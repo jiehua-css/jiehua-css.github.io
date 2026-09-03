@@ -6,9 +6,9 @@ optimized homepage asset is `images/academic-journey.webp`.
 - Archival map base: edited with OpenAI ImageGen from the user-approved concept.
 - Southeast University emblem: based on the university visual identity system
   (`https://www.seu.edu.cn/7/list.htm`).
-- University of Oxford mark: Oxford brand guidance and the Wikimedia Commons
-  SVG (`https://www.ox.ac.uk/about/the-university/brand/guidelines`,
-  `https://commons.wikimedia.org/wiki/File:University_of_Oxford.svg`).
+- University of Oxford arms: Oxford brand guidance and the Wikimedia Commons
+  SVG of the dark-blue shield (`https://communications.admin.ox.ac.uk/communications-resources/visual-identity/identity-guidelines/the-oxford-logo/oxford-logo-on-screen`,
+  `https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_University_of_Oxford.svg`).
 - Renmin University of China mark: official university site header asset
   (`https://www.ruc.edu.cn/`).
 - University of Chicago shield: official Creative brand asset
