@@ -23,6 +23,7 @@ const paths = [
   'images/culture-cosmos.png',
   'images/loopy-cutout.png',
   'images/academic-journey.webp',
+  'images/academic-journey-en.webp',
   'images/favicon.ico',
   'images/og.png',
   'assets/生成式人工智能与社会科学研究范式拓展_华杰.pdf',

@@ -1,7 +1,8 @@
 # Academic journey map sources
 
-The editable map is rendered by `scripts/render-academic-journey.py`; the
-optimized homepage asset is `images/academic-journey.webp`.
+The editable maps are rendered by `scripts/render-academic-journey.py`; the
+optimized Chinese and English homepage assets are `images/academic-journey.webp`
+and `images/academic-journey-en.webp`.
 
 - Archival map base: edited with OpenAI ImageGen from the user-approved concept.
 - Southeast University emblem: based on the university visual identity system

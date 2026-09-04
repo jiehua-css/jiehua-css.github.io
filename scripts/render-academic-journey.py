@@ -12,7 +12,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "design-assets" / "academic-journey"
-OUTPUT = ROOT / "images" / "academic-journey.webp"
+OUTPUT_ZH = ROOT / "images" / "academic-journey.webp"
+OUTPUT_EN = ROOT / "images" / "academic-journey-en.webp"
 SCALE = 2
 
 INK = "#173b31"
@@ -203,6 +204,32 @@ def label(
     draw.text((text_x, y + 62 * SCALE), detail, font=font(SONGTI, 16), fill=accent)
 
 
+def label_english(
+    canvas: Image.Image,
+    *,
+    number: str,
+    city: str,
+    detail: str,
+    emblem: Image.Image,
+    origin: tuple[int, int],
+    accent: str = RUST,
+    emblem_size: int = 50,
+) -> None:
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    x, y = point(origin)
+    paste_emblem(canvas, emblem, (origin[0] + 31, origin[1] + 45), emblem_size)
+    text_x = x + 76 * SCALE
+    draw.text((text_x, y), number, font=font(IOWAN, 27), fill=accent)
+    draw.text((text_x, y + 29 * SCALE), city, font=font(IOWAN, 23), fill=INK)
+    draw.text((text_x, y + 62 * SCALE), detail, font=font(IOWAN, 16), fill=accent)
+
+
+def save(canvas: Image.Image, base: Image.Image, output: Path) -> None:
+    final = canvas.convert("RGB").resize(base.size, Image.Resampling.LANCZOS)
+    final.save(output, "WEBP", quality=92, method=6)
+    print(output)
+
+
 def centered_tracking(draw: ImageDraw.ImageDraw, text: str, y: int, face: ImageFont.FreeTypeFont, fill: str, width: int) -> None:
     spacing = 7 * SCALE
     advances = [draw.textlength(char, font=face) for char in text]
@@ -239,15 +266,21 @@ def main() -> None:
     for location, color in [((658, 595), RUST), ((158, 438), RUST), ((804, 404), RUST), ((1386, 521), RUST), ((716, 602), SEA)]:
         marker(draw, location, color)
 
-    label(canvas, number="01", city_cn="南京", city_en="Nanjing", detail="本科 · 2016—2020", emblem=load_emblem("seu"), origin=(495, 630), emblem_size=50)
-    label(canvas, number="02", city_cn="牛津", city_en="Oxford", detail="硕士 · 2020—2021", emblem=load_emblem("oxford"), origin=(65, 470), emblem_size=42)
-    label(canvas, number="03", city_cn="北京", city_en="Beijing", detail="博士 · 2022—2026", emblem=load_emblem("ruc"), origin=(744, 280), emblem_size=48)
-    label(canvas, number="03", city_cn="芝加哥", city_en="Chicago", detail="访问 · 2024—2025", emblem=load_emblem("uchicago"), origin=(1260, 555), emblem_size=48)
-    label(canvas, number="04", city_cn="上海", city_en="Shanghai", detail="助理研究员", emblem=load_emblem("sass"), origin=(735, 635), accent=SEA, emblem_size=49)
+    canvas_zh = canvas.copy()
+    label(canvas_zh, number="01", city_cn="南京", city_en="Nanjing", detail="本科 · 2016—2020", emblem=load_emblem("seu"), origin=(495, 630), emblem_size=50)
+    label(canvas_zh, number="02", city_cn="牛津", city_en="Oxford", detail="硕士 · 2020—2021", emblem=load_emblem("oxford"), origin=(65, 470), emblem_size=42)
+    label(canvas_zh, number="03", city_cn="北京", city_en="Beijing", detail="博士 · 2022—2026", emblem=load_emblem("ruc"), origin=(744, 280), emblem_size=48)
+    label(canvas_zh, number="03", city_cn="芝加哥", city_en="Chicago", detail="访问 · 2024—2025", emblem=load_emblem("uchicago"), origin=(1260, 555), emblem_size=48)
+    label(canvas_zh, number="04", city_cn="上海", city_en="Shanghai", detail="助理研究员", emblem=load_emblem("sass"), origin=(735, 635), accent=SEA, emblem_size=49)
+    save(canvas_zh, base, OUTPUT_ZH)
 
-    final = canvas.convert("RGB").resize(base.size, Image.Resampling.LANCZOS)
-    final.save(OUTPUT, "WEBP", quality=92, method=6)
-    print(OUTPUT)
+    canvas_en = canvas.copy()
+    label_english(canvas_en, number="01", city="Nanjing", detail="B.A. · 2016—2020", emblem=load_emblem("seu"), origin=(495, 630), emblem_size=50)
+    label_english(canvas_en, number="02", city="Oxford", detail="M.Sc. · 2020—2021", emblem=load_emblem("oxford"), origin=(65, 470), emblem_size=42)
+    label_english(canvas_en, number="03", city="Beijing", detail="Ph.D. · 2022—2026", emblem=load_emblem("ruc"), origin=(744, 280), emblem_size=48)
+    label_english(canvas_en, number="03", city="Chicago", detail="Visiting · 2024—2025", emblem=load_emblem("uchicago"), origin=(1260, 555), emblem_size=48)
+    label_english(canvas_en, number="04", city="Shanghai", detail="Assistant Research Fellow", emblem=load_emblem("sass"), origin=(735, 635), accent=SEA, emblem_size=49)
+    save(canvas_en, base, OUTPUT_EN)
 
 
 if __name__ == "__main__":
