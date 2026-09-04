@@ -351,6 +351,7 @@ button { font: inherit; }
 .timeline-date { color: var(--rust); font-size: .76rem; font-weight: 700; letter-spacing: .06em; }
 .timeline-item h3 { margin: 0; font: 500 1.05rem/1.5 var(--serif); }
 .timeline-item p { margin: .15rem 0 0; color: var(--ink-soft); font-size: .78rem; }
+.timeline-item .timeline-honor { margin-top: .4rem; color: var(--rust); font-size: .72rem; letter-spacing: .015em; }
 .timeline-block-heading { margin: 0; padding: 0 0 .65rem; border-bottom: 1px solid var(--line); color: var(--rust); font: 700 .7rem/1.4 var(--sans); letter-spacing: .14em; text-align: left; text-transform: uppercase; }
 .journey-map { grid-column: 1 / -1; margin: .2rem 0 0; overflow: hidden; background: #f5efe1; border: 1px solid rgba(44, 63, 55, .18); box-shadow: 0 24px 55px rgba(45, 55, 46, .1); }
 .journey-map img { display: block; width: 100%; height: auto; }
