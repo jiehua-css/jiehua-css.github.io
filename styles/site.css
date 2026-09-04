@@ -462,7 +462,16 @@ button { font: inherit; }
 .filter-button { padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); background: transparent; font-size: .78rem; cursor: pointer; }
 .filter-button:hover, .filter-button.is-active { color: white; background: var(--green); border-color: var(--green); }
 .publication-list { display: grid; gap: 1.2rem; }
-.publication-card { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 2rem; padding: 2rem; border: 1px solid var(--line); background: rgba(255,253,247,.65); }
+.publication-card { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 2rem; padding: 2rem; border: 1px solid var(--line); background: #fffdf7; }
+.publication-card::before, .publication-card::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.publication-card::before { background: var(--publication-art) center / cover no-repeat; opacity: .64; filter: saturate(.76) contrast(.88); transition: opacity .35s ease, transform .7s ease; }
+.publication-card::after { background: linear-gradient(96deg, rgba(255,253,247,.98) 0%, rgba(255,253,247,.94) 44%, rgba(255,253,247,.8) 70%, rgba(255,253,247,.38) 100%); }
+.publication-card > * { position: relative; z-index: 1; }
+.publication-card--ai { --publication-art: url('/images/publication-ai.webp'); }
+.publication-card--fertility-discourse { --publication-art: url('/images/publication-fertility-discourse.webp'); }
+.publication-card--one-person-households { --publication-art: url('/images/publication-one-person-households.webp'); }
+.publication-card--health-transmission { --publication-art: url('/images/publication-health-transmission.webp'); }
+@media (hover: hover) { .publication-card:hover::before { opacity: .76; transform: scale(1.008); } }
 .publication-card[hidden] { display: none; }
 .publication-year { color: var(--rust); font: 500 1.8rem/1 var(--serif); }
 .publication-status { display: block; margin-top: .7rem; color: var(--ink-soft); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -572,6 +581,8 @@ details.abstract p { margin: 1rem 0 0; color: var(--ink-soft); font: 400 .9rem/1
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; }
   .publication-card { grid-template-columns: 1fr; gap: 1rem; padding: 1.4rem; }
+  .publication-card::before { opacity: .48; background-position: 63% center; }
+  .publication-card::after { background: rgba(255,253,247,.84); }
   .conference-item { grid-template-columns: 42px 1fr; gap: .8rem; }
   .conference-year { grid-column: 2; grid-row: 1; }
   .conference-copy { grid-column: 2; }
