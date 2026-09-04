@@ -279,21 +279,6 @@ button { font: inherit; }
   color: var(--rust);
   opacity: .62;
 }
-.portrait-mascot {
-  position: absolute;
-  z-index: 5;
-  right: -2.8rem;
-  bottom: -1.5rem;
-  width: clamp(88px, 9vw, 116px);
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-  filter: drop-shadow(0 12px 13px rgba(51,38,34,.2));
-  transform: rotate(3deg);
-  transform-origin: 50% 85%;
-  transition: transform .35s ease;
-}
-.portrait-stage:hover .portrait-mascot { transform: translateY(-4px) rotate(1deg); }
 .figure-label {
   position: absolute;
   right: -1.2rem;
@@ -444,6 +429,9 @@ button { font: inherit; }
 
 .site-footer { padding: 3rem 0 2rem; border-top: 1px solid var(--line); }
 .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2rem; align-items: start; }
+.footer-identity { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+.footer-mascot { width: 88px; height: auto; margin-left: 3.2rem; filter: drop-shadow(0 9px 10px rgba(51,38,34,.16)); transform: rotate(-2deg); transform-origin: 50% 85%; transition: transform .3s ease; }
+.footer-identity:hover .footer-mascot { transform: translateY(-3px) rotate(1deg); }
 .footer-statement { max-width: 30ch; margin: 1.1rem 0 0; color: var(--ink-soft); font-family: var(--serif); }
 .footer-label { margin: 0 0 .8rem; color: var(--rust); font-size: .65rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
 .footer-links { display: grid; gap: .4rem; color: var(--ink-soft); font-size: .83rem; }
@@ -586,7 +574,6 @@ details.abstract p { margin: 1rem 0 0; color: var(--ink-soft); font: 400 .9rem/1
   .poetic-title { font-size: clamp(2.8rem, 14vw, 4.25rem); }
   .portrait-stage { width: 94%; padding-left: 1rem; }
   .population-figure { right: -8%; }
-  .portrait-mascot { right: -.7rem; bottom: -1.8rem; width: 90px; }
   .manifesto-inner { grid-template-columns: 1fr; gap: 1rem; }
   .journal-grid { grid-template-columns: 1fr; }
   .culture-intro { grid-template-columns: 1fr; }
