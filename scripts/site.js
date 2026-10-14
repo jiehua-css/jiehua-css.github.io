@@ -43,7 +43,8 @@ filterButtons.forEach((button) => {
     const filter = button.dataset.filter;
     filterButtons.forEach((item) => item.classList.toggle('is-active', item === button));
     publications.forEach((item) => {
-      item.hidden = filter !== 'all' && item.dataset.category !== filter;
+      const categories = item.dataset.category.split(/\s+/);
+      item.hidden = filter !== 'all' && !categories.includes(filter);
     });
   });
 });
